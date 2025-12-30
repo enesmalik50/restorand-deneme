@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Restoran Menü</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Lezzet Restoran</h1>
+        <p>Taze ve Doğal Lezzetler</p>
+    </header>
+
+    <main class="menu-container">
+        <section class="menu-category">
+            <h2>Başlangıçlar</h2>
+            <div class="menu-item">
+                <span class="item-name">Mercimek Çorbası</span>
+                <span class="item-price">85 TL</span>
+                <p class="item-description">Kıtır ekmek ve tereyağı sosu ile.</p>
+            </div>
+        </section>
+
+        <section class="menu-category">
+            <h2>Ana Yemekler</h2>
+            <div class="menu-item">
+                <span class="item-name">Izgara Köfte</span>
+                <span class="item-price">280 TL</span>
+                <p class="item-description">Piyaz ve közlenmiş biber ile servis edilir.</p>
+            </div>
+        </section>
+    </main>
+    <div class="filter-container">
+    <button class="filter-btn" onclick="filterMenu('hepsi')">Hepsi</button>
+    <button class="filter-btn" onclick="filterMenu('baslangic')">Başlangıçlar</button>
+    <button class="filter-btn" onclick="filterMenu('ana-yemek')">Ana Yemekler</button>
+</div>
+
+<div class="menu-items">
+    <div class="menu-item" data-category="baslangic">
+        <span class="item-name">Mercimek Çorbası</span>
+        <span class="item-price">85 TL</span>
+    </div>
+    <div class="menu-item" data-category="ana-yemek">
+        <span class="item-name">Izgara Köfte</span>
+        <span class="item-price">280 TL</span>
+    </div>
+    </div>
+    </main> <script>
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            
+            items.forEach(item => {
+                if (category === 'hepsi') {
+                    item.style.display = 'block';
+                } else {
+                    if (item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+    </script>
+    <div class="menu-item" data-category="ana-yemek">
+    <img src="kofte.jpg" alt="Izgara Köfte" class="item-img">
+    <div class="item-info">
+        <div class="item-header">
+            <span class="item-name">Izgara Köfte</span>
+            <span class="item-price">280 TL</span>
+        </div>
+        <p class="item-description">Piyaz ve közlenmiş biber ile servis edilir.</p>
+    </div>
+</div>
+<div class="filter-container">
+    <button class="filter-btn" onclick="filterMenu('hepsi')">Hepsi</button>
+    <button class="filter-btn" onclick="filterMenu('baslangic')">Başlangıçlar</button>
+    <button class="filter-btn" onclick="filterMenu('ana-yemek')">Ana Yemekler</button>
+    <button class="filter-btn" onclick="filterMenu('tatli')">Tatlılar</button>
+    <button class="filter-btn" onclick="filterMenu('icecek')">İçecekler</button>
+</div>
+
+<div class="menu-items">
+    <div class="menu-item" data-category="tatli">
+        <img src="https://via.placeholder.com/80" alt="Sütlaç" class="item-img">
+        <div class="item-info">
+            <div class="item-header">
+                <span class="item-name">Fırın Sütlaç</span>
+                <span class="item-price">110 TL</span>
+            </div>
+            <p class="item-description">Geleneksel tarifle, fındık parçacıkları eşliğinde.</p>
+        </div>
+    </div>
+
+    <div class="menu-item" data-category="icecek">
+        <img src="https://via.placeholder.com/80" alt="Ayran" class="item-img">
+        <div class="item-info">
+            <div class="item-header">
+                <span class="item-name">Naneli Ev Ayranı</span>
+                <span class="item-price">45 TL</span>
+            </div>
+            <p class="item-description">Bol köpüklü ve taze nane aromalı.</p>
+        </div>
+    </div>
+</div> 
+</body>
+</html>
